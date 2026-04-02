@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Buzz Magnet — Short-Form Content for Fitness Coaches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --blue:#2563EB;--blue-light:#3B82F6;
+  --indigo:#6366F1;--indigo-light:#818CF8;
+  --sky:#0EA5E9;--sky-light:#38BDF8;
+  --bg-deep:#050816;--bg-surface:#0F172A;
+  --bg-card:rgba(15,23,42,0.65);
+  --border:rgba(255,255,255,0.07);--border-hover:rgba(255,255,255,0.14);
+  --text-primary:#F8FAFC;--text-second:#94A3B8;--text-muted:#475569;
+  --green:#22C55E;--red:#EF4444;
+  --grad-main:linear-gradient(135deg,var(--blue),var(--indigo));
+  --grad-accent:linear-gradient(90deg,var(--sky),var(--blue),var(--indigo));
+  --grad-text:linear-gradient(90deg,var(--sky-light),var(--indigo-light));
+  --font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:14px;--radius-sm:8px;
+}
+body{font-family:var(--font);background:var(--bg-deep);color:var(--text-primary);overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4}
+.g-text{background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.g-text-blue{background:linear-gradient(90deg,var(--blue-light),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glass{background:var(--bg-card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:var(--radius)}
+.section{padding:120px 40px;max-width:1200px;margin:0 auto}
+.pre-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--sky);margin-bottom:20px}
+.pre-label .dot{width:6px;height:6px;background:var(--sky);border-radius:50%;animation:blink 2s infinite;box-shadow:0 0 8px var(--sky)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.section-h2{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.08;letter-spacing:-0.025em;color:var(--text-primary);margin-bottom:20px}
+.section-sub{font-size:18px;color:var(--text-second);line-height:1.7;max-width:560px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s cubic-bezier(0.22,1,0.36,1),transform 0.65s cubic-bezier(0.22,1,0.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:80ms}.reveal-delay-2{transition-delay:160ms}
+.reveal-delay-3{transition-delay:240ms}.reveal-delay-4{transition-delay:320ms}
+.reveal-delay-5{transition-delay:400ms}.reveal-delay-6{transition-delay:480ms}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between;transition:background 0.3s,border-color 0.3s;border-bottom:1px solid transparent}
+#nav.scrolled{background:rgba(5,8,22,0.88);backdrop-filter:blur(24px);border-color:rgba(255,255,255,0.06)}
+.nav-logo{font-size:20px;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text-primary)}
+.nav-logo-icon{width:32px;height:32px;background:var(--grad-main);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-logo span{color:var(--sky)}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-second);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn-ghost{padding:10px 20px;border:1px solid var(--border-hover);border-radius:var(--radius-sm);font-size:14px;font-weight:600;color:var(--text-second);background:transparent;cursor:pointer;text-decoration:none;transition:all 0.2s;font-family:var(--font)}
+.btn-ghost:hover{background:rgba(255,255,255,0.05);color:var(--text-primary)}
+.btn-primary{padding:11px 22px;background:var(--grad-main);border-radius:var(--radius-sm);font-size:14px;font-weight:700;color:#fff;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s;font-family:var(--font);position:relative;overflow:hidden}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 40px rgba(37,99,235,0.35)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:140px 40px 100px;position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;pointer-events:none}
+.hero-mesh::before{content:'';position:absolute;top:-20%;right:-10%;width:70%;height:90%;background:radial-gradient(ellipse,rgba(99,102,241,0.18) 0%,transparent 65%);animation:meshFloat 12s ease-in-out infinite alternate}
+.hero-mesh::after{content:'';position:absolute;bottom:-10%;left:-10%;width:55%;height:70%;background:radial-gradient(ellipse,rgba(37,99,235,0.14) 0%,transparent 65%);animation:meshFloat 15s ease-in-out infinite alternate-reverse}
+@keyframes meshFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(3%,4%) scale(1.06)}}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:72px 72px;pointer-events:none}
+.hero-grid::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,transparent 40%,var(--bg-deep) 100%)}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:center;position:relative;z-index:1;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.25);border-radius:100px;font-size:12px;font-weight:600;color:var(--sky);margin-bottom:28px;width:fit-content;opacity:0;animation:fadeUp 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-badge .live-dot{width:7px;height:7px;background:var(--sky);border-radius:50%;animation:blink 2s infinite;box-shadow:0 0 8px var(--sky)}
+.hero-h1{font-size:clamp(48px,6.5vw,76px);font-weight:800;line-height:1.03;letter-spacing:-0.035em;margin-bottom:24px;opacity:0;animation:fadeUp 0.7s 0.2s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-sub{font-size:19px;color:var(--text-second);line-height:1.7;max-width:480px;margin-bottom:14px;opacity:0;animation:fadeUp 0.7s 0.35s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-micro{font-size:14px;color:var(--text-muted);line-height:1.65;max-width:420px;margin-bottom:40px;opacity:0;animation:fadeUp 0.7s 0.45s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-cta-group{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:44px;opacity:0;animation:fadeUp 0.7s 0.55s cubic-bezier(0.22,1,0.36,1) forwards}
+.btn-hero{padding:16px 34px;background:var(--grad-main);border-radius:10px;font-size:16px;font-weight:700;color:#fff;border:none;cursor:pointer;text-decoration:none;transition:all 0.25s;font-family:var(--font);position:relative;overflow:hidden}
+.btn-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.12),transparent);pointer-events:none}
+.btn-hero:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 40px rgba(37,99,235,0.45)}
+.btn-hero-ghost{padding:15px 28px;background:transparent;border:1px solid var(--border-hover);border-radius:10px;font-size:15px;font-weight:600;color:var(--text-second);cursor:pointer;text-decoration:none;font-family:var(--font);display:flex;align-items:center;gap:10px;transition:all 0.2s}
+.btn-hero-ghost:hover{background:rgba(255,255,255,0.04);color:var(--text-primary)}
+.hero-trust{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);flex-wrap:wrap;opacity:0;animation:fadeUp 0.7s 0.68s cubic-bezier(0.22,1,0.36,1) forwards}
+.trust-sep{color:var(--border-hover)}
+
+/* MAGNET VISUAL */
+.hero-visual{position:relative;opacity:0;animation:fadeUp 0.9s 0.3s cubic-bezier(0.22,1,0.36,1) forwards}
+.magnet-container{width:380px;height:380px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.field-ring{position:absolute;border:1px solid rgba(59,130,246,0.12);border-radius:50%;animation:fieldPulse 4s ease-in-out infinite}
+.ring-1{width:180px;height:180px;border-color:rgba(99,102,241,0.2)}
+.ring-2{width:260px;height:260px;animation-delay:0.8s}
+.ring-3{width:340px;height:340px;animation-delay:1.6s}
+@keyframes fieldPulse{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:0.6;transform:scale(1.04)}}
+.magnet-core{position:relative;z-index:2;filter:drop-shadow(0 0 40px rgba(59,130,246,0.4)) drop-shadow(0 0 80px rgba(99,102,241,0.2));animation:magnetFloat 4s ease-in-out infinite}
+@keyframes magnetFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.att-item{position:absolute;font-size:28px;z-index:3;filter:drop-shadow(0 0 10px rgba(255,255,255,0.3));pointer-events:none}
+.att-item.i1{animation:pull1 5s ease-in-out infinite}
+.att-item.i2{animation:pull2 4.5s ease-in-out infinite}
+.att-item.i3{animation:pull3 5.5s ease-in-out infinite}
+.att-item.i4{animation:pull4 4.8s ease-in-out infinite}
+.att-item.i5{animation:pull5 5.2s ease-in-out infinite}
+.att-item.i6{animation:pull6 4.6s ease-in-out infinite}
+@keyframes pull1{0%,100%{top:2%;left:8%;opacity:0.4;transform:scale(0.7)}50%{top:22%;left:28%;opacity:1;transform:scale(1.1)}}
+@keyframes pull2{0%,100%{top:0%;right:10%;opacity:0.4;transform:scale(0.7)}50%{top:20%;right:28%;opacity:1;transform:scale(1.1)}}
+@keyframes pull3{0%,100%{bottom:5%;left:3%;opacity:0.4;transform:scale(0.7)}50%{bottom:25%;left:25%;opacity:1;transform:scale(1.1)}}
+@keyframes pull4{0%,100%{bottom:2%;right:5%;opacity:0.4;transform:scale(0.7)}50%{bottom:22%;right:26%;opacity:1;transform:scale(1.1)}}
+@keyframes pull5{0%,100%{top:42%;left:-2%;opacity:0.4;transform:scale(0.7)}50%{top:42%;left:18%;opacity:1;transform:scale(1.1)}}
+@keyframes pull6{0%,100%{top:38%;right:-2%;opacity:0.4;transform:scale(0.7)}50%{top:38%;right:18%;opacity:1;transform:scale(1.1)}}
+.magnet-badge{position:absolute;padding:10px 16px;border-radius:100px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap;animation:floatBadge 4s ease-in-out infinite alternate;z-index:4}
+@keyframes floatBadge{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.magnet-badge.b1{top:-10px;right:-20px;background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.25);color:var(--blue-light);animation-delay:0.5s}
+.magnet-badge.b2{bottom:60px;left:-40px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);color:var(--indigo-light);animation-delay:1.2s}
+.magnet-badge.b3{bottom:10px;right:-20px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:var(--green);animation-delay:0.8s}
+
+/* PROBLEM */
+#problem{background:var(--bg-surface);padding:120px 40px}
+.problem-inner{max-width:1200px;margin:0 auto}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px}
+.problem-col p{font-size:17px;color:var(--text-second);line-height:1.75;margin-bottom:20px}
+.problem-punchline{font-size:22px!important;font-style:italic;color:var(--text-primary)!important;font-weight:600;margin-top:32px!important;padding-top:28px;border-top:1px solid var(--border)}
+.struggle-stack{display:flex;flex-direction:column;gap:12px}
+.struggle-card{padding:18px 22px;border-radius:12px;display:flex;align-items:center;gap:14px}
+.struggle-card:nth-child(1){background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25)}
+.struggle-card:nth-child(2){background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.15)}
+.struggle-card:nth-child(3){background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.1)}
+.struggle-card:nth-child(4){background:rgba(239,68,68,0.03);border:1px solid rgba(239,68,68,0.08)}
+.struggle-icon{font-size:22px}
+.struggle-text{font-size:15px;color:var(--text-second)}
+.struggle-text strong{color:var(--text-primary)}
+
+/* RESULTS */
+#results{padding:120px 40px;position:relative;overflow:hidden}
+#results::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(37,99,235,0.07) 0%,transparent 70%);pointer-events:none}
+.results-inner{max-width:1200px;margin:0 auto}
+.result-showcase{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.result-card{padding:36px;border-radius:var(--radius);background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border);position:relative;overflow:hidden;transition:all 0.25s}
+.result-card:hover{transform:translateY(-4px);border-color:var(--border-hover)}
+.result-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-accent)}
+.result-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--blue-light);margin-bottom:20px;font-family:var(--mono)}
+.result-before-after{display:flex;align-items:center;gap:20px;margin-bottom:20px}
+.result-metric{text-align:center;flex:1}
+.result-metric-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.result-metric-num{font-size:36px;font-weight:800;letter-spacing:-0.03em;font-family:var(--mono)}
+.result-metric-num.before{color:var(--red)}
+.result-metric-num.after{color:var(--green)}
+.result-arrow{font-size:24px;color:var(--blue-light);flex-shrink:0}
+.result-timeline{font-size:13px;color:var(--text-muted);padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.result-timeline .tag{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:var(--green);padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700}
+.testimonial-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.test-card{padding:28px;border-radius:var(--radius);background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border);transition:all 0.25s}
+.test-card:hover{transform:translateY(-3px);border-color:var(--border-hover)}
+.test-quote{font-size:15px;color:var(--text-primary);line-height:1.65;font-style:italic;margin-bottom:16px}
+.test-quote::before{content:'"';color:var(--blue-light);font-size:24px;font-weight:800}
+.test-author{display:flex;align-items:center;gap:10px}
+.test-avatar{width:36px;height:36px;background:var(--grad-main);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.test-name{font-size:13px;font-weight:600}
+.test-role{font-size:11px;color:var(--text-muted)}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.stat-item{padding:36px;text-align:center;border-right:1px solid var(--border);background:rgba(255,255,255,0.01);transition:background 0.2s}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:rgba(255,255,255,0.03)}
+.stat-big{font-size:48px;font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:8px}
+.stat-desc{font-size:14px;color:var(--text-muted)}
+
+/* SOLUTION */
+#solution{background:var(--bg-surface);padding:120px 40px}
+.solution-inner{max-width:1200px;margin:0 auto}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.sol-card{padding:32px 28px;border-radius:var(--radius);background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border);transition:all 0.25s;cursor:default;position:relative;overflow:hidden}
+.sol-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(255,255,255,0.03),transparent 60%);pointer-events:none}
+.sol-card:hover{transform:translateY(-5px);border-color:var(--border-hover)}
+.sol-card:hover.glow-blue{box-shadow:0 20px 60px rgba(37,99,235,0.12),0 0 0 1px rgba(37,99,235,0.15)}
+.sol-card:hover.glow-indigo{box-shadow:0 20px 60px rgba(99,102,241,0.12),0 0 0 1px rgba(99,102,241,0.15)}
+.sol-card:hover.glow-sky{box-shadow:0 20px 60px rgba(14,165,233,0.12),0 0 0 1px rgba(14,165,233,0.15)}
+.sol-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.sol-icon.blue{background:rgba(37,99,235,0.12);box-shadow:0 0 20px rgba(37,99,235,0.2)}
+.sol-icon.indigo{background:rgba(99,102,241,0.12);box-shadow:0 0 20px rgba(99,102,241,0.2)}
+.sol-icon.sky{background:rgba(14,165,233,0.12);box-shadow:0 0 20px rgba(14,165,233,0.2)}
+.sol-card h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.sol-card p{font-size:14px;color:var(--text-second);line-height:1.65}
+.sol-tag{display:inline-block;margin-top:16px;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase}
+.sol-tag.blue{background:rgba(37,99,235,0.1);color:var(--blue-light);border:1px solid rgba(37,99,235,0.2)}
+.sol-tag.indigo{background:rgba(99,102,241,0.1);color:var(--indigo-light);border:1px solid rgba(99,102,241,0.2)}
+.sol-tag.sky{background:rgba(14,165,233,0.1);color:var(--sky);border:1px solid rgba(14,165,233,0.2)}
+
+/* HOW */
+#how{padding:120px 40px}
+.how-inner{max-width:1200px;margin:0 auto}
+.steps-row{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr 60px 1fr;align-items:start;margin-top:72px}
+.step-connector{display:flex;align-items:flex-start;padding-top:36px;justify-content:center}
+.connector-line{width:100%;height:2px;background:linear-gradient(90deg,var(--blue),var(--indigo));position:relative;overflow:visible}
+.connector-dot{width:10px;height:10px;background:var(--sky);border-radius:50%;position:absolute;top:-4px;box-shadow:0 0 10px var(--sky);animation:travelDot 6s linear infinite}
+@keyframes travelDot{0%{left:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+.step-block{text-align:center;padding:0 12px}
+.step-num-wrap{width:68px;height:68px;margin:0 auto 24px;position:relative}
+.step-num{width:68px;height:68px;background:var(--grad-main);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;position:relative;z-index:1;box-shadow:0 8px 32px rgba(37,99,235,0.35);transition:all 0.3s}
+.step-block:hover .step-num{transform:scale(1.1);box-shadow:0 12px 48px rgba(99,102,241,0.45)}
+.step-num-ring{position:absolute;inset:-6px;border:1px solid rgba(99,102,241,0.2);border-radius:50%;animation:stepRingPulse 3s ease-in-out infinite}
+@keyframes stepRingPulse{0%,100%{opacity:0.3;transform:scale(1)}50%{opacity:0.7;transform:scale(1.05)}}
+.step-block h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.step-block p{font-size:14px;color:var(--text-second);line-height:1.65}
+.step-detail{margin-top:12px;font-size:12px;color:var(--sky);font-family:var(--mono);font-weight:500}
+
+/* PORTFOLIO */
+#portfolio{background:var(--bg-surface);padding:120px 40px}
+.portfolio-inner{max-width:1200px;margin:0 auto}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.portfolio-video-item{border-radius:var(--radius);background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid var(--border);overflow:hidden;transition:all 0.3s cubic-bezier(0.22,1,0.36,1);position:relative}
+.portfolio-video-item:hover{transform:translateY(-6px);border-color:rgba(37,99,235,0.3);box-shadow:0 24px 64px rgba(37,99,235,0.15),0 0 0 1px rgba(37,99,235,0.1)}
+.portfolio-video-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-accent);opacity:0;transition:opacity 0.3s;z-index:2}
+.portfolio-video-item:hover::before{opacity:1}
+.video-wrapper{position:relative;width:100%;padding-top:177.78%;overflow:hidden;background:#000}
+.video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.video-meta{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border)}
+.video-tag{font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--sky);background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);padding:4px 12px;border-radius:100px}
+.video-label{font-size:13px;font-weight:600;color:var(--text-second)}
+
+/* FAQ */
+#faq{padding:120px 40px}
+.faq-inner{max-width:720px;margin:0 auto}
+.faq-list{margin-top:56px;display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:first-child{border-top:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;color:var(--text-primary);font-family:var(--font);font-size:16px;font-weight:600;text-align:left;padding:22px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:color 0.2s}
+.faq-q:hover{color:var(--sky)}
+.faq-arrow{font-size:18px;color:var(--text-muted);transition:transform 0.3s,color 0.2s;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(45deg);color:var(--sky)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.22,1,0.36,1),padding 0.3s;font-size:15px;color:var(--text-second);line-height:1.75}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:22px}
+
+/* CTA */
+#cta-final{padding:160px 40px;position:relative;overflow:hidden;text-align:center}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 80% at 50% 50%,rgba(99,102,241,0.12) 0%,rgba(37,99,235,0.08) 40%,transparent 70%);pointer-events:none}
+.cta-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cta-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.04);animation:ctaRingPulse 8s ease-in-out infinite}
+.cta-ring:nth-child(1){width:400px;height:400px}
+.cta-ring:nth-child(2){width:600px;height:600px;animation-delay:1.5s}
+.cta-ring:nth-child(3){width:800px;height:800px;animation-delay:3s}
+@keyframes ctaRingPulse{0%,100%{opacity:0.3;transform:scale(1)}50%{opacity:0.6;transform:scale(1.02)}}
+.cta-inner-content{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.cta-h2{font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1.05;letter-spacing:-0.035em;margin-bottom:20px}
+.cta-sub{font-size:19px;color:var(--text-second);line-height:1.65;margin-bottom:48px}
+.cta-btn-big{display:inline-block;padding:20px 52px;background:#fff;border-radius:12px;font-size:18px;font-weight:700;color:var(--bg-deep);border:none;cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.25s}
+.cta-btn-big:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 60px rgba(255,255,255,0.18)}
+.cta-reassurance{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.cta-reassure-item{font-size:13px;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:7px}
+.r-check{color:var(--green)}
+
+/* FOOTER */
+footer{background:var(--bg-surface);border-top:1px solid var(--border);padding:40px;text-align:center}
+.footer-logo{font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.footer-logo-icon{width:26px;height:26px;background:var(--grad-main);border-radius:6px;display:flex;align-items:center;justify-content:center}
+footer p{font-size:13px;color:var(--text-muted);margin-top:6px}
+
+/* FLOATING */
+#floating-cta{position:fixed;bottom:32px;right:32px;z-index:500;opacity:0;transform:translateY(20px);transition:all 0.4s cubic-bezier(0.22,1,0.36,1);pointer-events:none}
+#floating-cta.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.floating-btn{display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--grad-main);border-radius:100px;font-size:14px;font-weight:700;color:#fff;text-decoration:none;font-family:var(--font);box-shadow:0 8px 40px rgba(37,99,235,0.45);transition:all 0.2s;border:none;cursor:pointer}
+.floating-btn:hover{transform:translateY(-2px);box-shadow:0 12px 50px rgba(37,99,235,0.55)}
+.floating-pulse{width:8px;height:8px;background:var(--sky);border-radius:50%;box-shadow:0 0 8px var(--sky);animation:blink 2s infinite}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:60px}
+  .hero-visual{display:none}
+  .problem-grid{grid-template-columns:1fr;gap:48px}
+  .solution-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-row{grid-template-columns:1fr;gap:40px}
+  .step-connector{display:none}
+  .result-showcase{grid-template-columns:1fr}
+  .testimonial-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-bottom:1px solid var(--border)}
+  #nav{padding:0 20px}.nav-links{display:none}
+  .section,.section-full{padding:80px 24px}
+  #hero{padding:120px 24px 80px}.hero-h1{font-size:42px}
+  #floating-cta{display:none}
+}
+@media(max-width:600px){
+  .solution-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}
+  .stats-strip{grid-template-columns:1fr}
+  .cta-h2{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+        <path d="M8 6L8 18C8 24.627 11.373 28 16 28C20.627 28 24 24.627 24 18L24 6L20 6L20 18C20 22.418 18.209 25 16 25C13.791 25 12 22.418 12 18L12 6Z" fill="white" opacity="0.9"/>
+        <rect x="8" y="3" width="4" height="5" rx="1.5" fill="#38BDF8"/>
+        <rect x="20" y="3" width="4" height="5" rx="1.5" fill="#818CF8"/>
+        <circle cx="6" cy="14" r="2" fill="#38BDF8" opacity="0.6"/>
+        <circle cx="26" cy="12" r="1.5" fill="#818CF8" opacity="0.5"/>
+        <circle cx="4" cy="20" r="1" fill="#38BDF8" opacity="0.4"/>
+      </svg>
+    </div>
+    Buzz<span>Magnet</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#results">Results</a></li>
+    <li><a href="#solution">Services</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#portfolio" class="btn-ghost">🎬 See Our Work</a>
+    <a href="https://calendly.com/houssemeddinezaouak/30min" target="_blank" class="btn-primary">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="live-dot"></span>
+        Content That Converts — For Fitness Coaches
+      </div>
+      <h1 class="hero-h1">
+        Your Content<br>
+        <span class="g-text">Should Work</span><br>
+        As Hard As You.
+      </h1>
+      <p class="hero-sub">We create scroll-stopping short-form content that builds your brand, grows your audience, and brings clients to your DMs.</p>
+      <p class="hero-micro">Full social media management — from strategy to posting.<br>You coach. We handle everything else.</p>
+      <div class="hero-cta-group">
+        <a href="https://calendly.com/houssemeddinezaouak/30min" target="_blank" class="btn-hero">Book a Free Strategy Call</a>
+        <a href="#results" class="btn-hero-ghost">📊 See Client Results</a>
+      </div>
+      <div class="hero-trust">
+        <span>🎯 Full management</span>
+        <span class="trust-sep">·</span>
+        <span>Results in 30 days</span>
+        <span class="trust-sep">·</span>
+        <span>Fitness coaches only</span>
+        <span class="trust-sep">·</span>
+        <span>Cancel anytime</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="magnet-container">
+        <div class="field-ring ring-1"></div>
+        <div class="field-ring ring-2"></div>
+        <div class="field-ring ring-3"></div>
+        <div class="magnet-core">
+          <svg width="140" height="160" viewBox="0 0 140 160" fill="none">
+            <defs>
+              <linearGradient id="mbody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#6366F1"/></linearGradient>
+              <linearGradient id="mp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+              <linearGradient id="mp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#6366F1"/></linearGradient>
+            </defs>
+            <path d="M20 25L20 100C20 130 43 152 70 152C97 152 120 130 120 100L120 25L95 25L95 100C95 118 84 132 70 132C56 132 45 118 45 100L45 25Z" fill="url(#mbody)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <rect x="20" y="8" width="25" height="25" rx="5" fill="url(#mp1)"/>
+            <rect x="95" y="8" width="25" height="25" rx="5" fill="url(#mp2)"/>
+            <text x="27" y="26" font-size="14" font-weight="bold" fill="white" opacity="0.8">N</text>
+            <text x="102" y="26" font-size="14" font-weight="bold" fill="white" opacity="0.8">S</text>
+            <path d="M35 30L35 95C35 113 50 127 70 127" stroke="rgba(255,255,255,0.12)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="att-item i1">❤️</span>
+        <span class="att-item i2">👁️</span>
+        <span class="att-item i3">▶️</span>
+        <span class="att-item i4">💬</span>
+        <span class="att-item i5">📈</span>
+        <span class="att-item i6">🔔</span>
+        <div class="magnet-badge b1">🔥 22x more views</div>
+        <div class="magnet-badge b2">📈 Viral in 24hrs</div>
+        <div class="magnet-badge b3">⭐ Clients love it</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="reveal">
+      <div class="pre-label"><span class="dot"></span>The Real Problem</div>
+      <h2 class="section-h2">You're a Great Coach.<br><span class="g-text">But Nobody Knows Yet.</span></h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-col reveal reveal-delay-1">
+        <p>You know your stuff. Your clients get results. But your Instagram doesn't reflect that. The content is inconsistent, the edits are mid, and the growth is flat.</p>
+        <p>You've tried doing it yourself — filming, editing, writing captions, figuring out trends. But you're a coach, not a content creator. And it shows.</p>
+        <p>Meanwhile, coaches with half your knowledge are blowing up because they have the right content behind them.</p>
+        <p class="problem-punchline">The best coach doesn't win. The best-known coach does.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="struggle-stack">
+          <div class="struggle-card"><div class="struggle-icon">😩</div><div class="struggle-text"><strong>Posting inconsistently</strong> — sometimes 3x a week, sometimes once a month</div></div>
+          <div class="struggle-card"><div class="struggle-icon">📉</div><div class="struggle-text"><strong>Low views & engagement</strong> — spending hours for 200 views</div></div>
+          <div class="struggle-card"><div class="struggle-icon">⏰</div><div class="struggle-text"><strong>No time for content</strong> — busy coaching, can't film + edit + post</div></div>
+          <div class="struggle-card"><div class="struggle-icon">🤷</div><div class="struggle-text"><strong>No strategy</strong> — posting random clips with no direction</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="results-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="pre-label" style="justify-content:center"><span class="dot"></span>Proof Over Promises</div>
+      <h2 class="section-h2">Real Coaches.<br><span class="g-text">Real Results.</span></h2>
+      <p class="section-sub" style="margin:0 auto">Numbers don't lie. Here's what happens when your content actually works.</p>
+    </div>
+    <div class="result-showcase">
+      <div class="result-card reveal reveal-delay-1">
+        <div class="result-label">📊 Client Case Study</div>
+        <div class="result-before-after">
+          <div class="result-metric"><div class="result-metric-label">Before</div><div class="result-metric-num before">831</div></div>
+          <div class="result-arrow">→</div>
+          <div class="result-metric"><div class="result-metric-label">After</div><div class="result-metric-num after">18.7K</div></div>
+        </div>
+        <div><div style="font-size:14px;color:var(--text-second);margin-bottom:4px">Average views per reel</div><div style="font-size:28px;font-weight:800" class="g-text">22x Growth</div></div>
+        <div class="result-timeline"><span class="tag">⚡ Less than 1 month</span><span>Same coach. Better content.</span></div>
+      </div>
+      <div class="result-card reveal reveal-delay-2">
+        <div class="result-label">🎯 What Changed</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-second)"><span style="color:var(--green);font-size:16px">✓</span> Strategic content hooks & scripting</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-second)"><span style="color:var(--green);font-size:16px">✓</span> Professional editing & pacing</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-second)"><span style="color:var(--green);font-size:16px">✓</span> Trend-aligned posting schedule</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-second)"><span style="color:var(--green);font-size:16px">✓</span> Consistent brand identity</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-second)"><span style="color:var(--green);font-size:16px">✓</span> Engagement-optimized captions</div>
+        </div>
+        <div class="result-timeline"><span class="tag">📈 Same effort from coach</span><span>We handled everything.</span></div>
+      </div>
+    </div>
+    <div class="testimonial-grid reveal reveal-delay-3">
+      <div class="test-card">
+        <div class="test-quote">It's hella amazing work 🤝</div>
+        <div class="test-author"><div class="test-avatar">💪</div><div><div class="test-name">Client via WhatsApp</div><div class="test-role">Fitness Coach</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">Bro this videos crazyyyy! Really good job bro! I'm proud of you!</div>
+        <div class="test-author"><div class="test-avatar">🏋️</div><div><div class="test-name">Client via Instagram DM</div><div class="test-role">Fitness Coach</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">You proved me right brother! I like how you got it done! Looking forward to the next days worth of videos!</div>
+        <div class="test-author"><div class="test-avatar">🔥</div><div><div class="test-name">Client via Instagram DM</div><div class="test-role">Fitness Coach</div></div></div>
+      </div>
+    </div>
+    <div class="stats-strip reveal reveal-delay-2">
+      <div class="stat-item"><div class="stat-big g-text" id="stat1">0x</div><div class="stat-desc">average view increase</div></div>
+      <div class="stat-item"><div class="stat-big g-text-blue" id="stat2">0</div><div class="stat-desc">days to see results</div></div>
+      <div class="stat-item"><div class="stat-big g-text" id="stat3">0%</div><div class="stat-desc">client satisfaction</div></div>
+      <div class="stat-item"><div class="stat-big g-text-blue" id="stat4">0</div><div class="stat-desc">hours saved per week</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="solution-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="pre-label" style="justify-content:center"><span class="dot"></span>Full Management</div>
+      <h2 class="section-h2">Everything Your Brand<br><span class="g-text">Needs to Blow Up.</span></h2>
+      <p class="section-sub" style="margin:0 auto">We don't just edit videos. We run your entire content operation so you can focus on coaching.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="sol-card glow-blue reveal reveal-delay-1"><div class="sol-icon blue">🎬</div><h3>Short-Form Video Editing</h3><p>Scroll-stopping reels with dynamic cuts, trending formats, captions, and effects that keep viewers watching.</p><div class="sol-tag blue">Core Service</div></div>
+      <div class="sol-card glow-indigo reveal reveal-delay-2"><div class="sol-icon indigo">📝</div><h3>Content Strategy</h3><p>Monthly content calendars, hook scripting, and topic research tailored to your niche and audience.</p><div class="sol-tag indigo">Strategy</div></div>
+      <div class="sol-card glow-sky reveal reveal-delay-3"><div class="sol-icon sky">📱</div><h3>Full Account Management</h3><p>We handle posting, hashtags, captions, stories, and engagement — your IG runs on autopilot.</p><div class="sol-tag sky">Done For You</div></div>
+      <div class="sol-card glow-blue reveal reveal-delay-4"><div class="sol-icon blue">🎨</div><h3>Brand Identity</h3><p>Consistent visual style, color grading, fonts, and templates that make your page look professional.</p><div class="sol-tag blue">Branding</div></div>
+      <div class="sol-card glow-indigo reveal reveal-delay-5"><div class="sol-icon indigo">📊</div><h3>Analytics & Reporting</h3><p>Weekly performance reports showing what's working, what to double down on, and what to cut.</p><div class="sol-tag indigo">Data-Driven</div></div>
+      <div class="sol-card glow-sky reveal reveal-delay-6"><div class="sol-icon sky">🔥</div><h3>Trend Jacking</h3><p>We stay on top of trends so you don't have to. Your content stays relevant and algorithm-friendly.</p><div class="sol-tag sky">Always Fresh</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-inner">
+    <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto">
+      <div class="pre-label" style="justify-content:center"><span class="dot"></span>The Process</div>
+      <h2 class="section-h2">From Raw Footage to<br><span class="g-text">Viral Content.</span></h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-block reveal reveal-delay-1"><div class="step-num-wrap"><div class="step-num-ring"></div><div class="step-num">1</div></div><h3>Strategy Call</h3><p>We learn your brand, goals, audience, and voice. Then build a custom content plan.</p><div class="step-detail">→ 30-min call</div></div>
+      <div class="step-connector reveal reveal-delay-2"><div class="connector-line"><div class="connector-dot"></div></div></div>
+      <div class="step-block reveal reveal-delay-3"><div class="step-num-wrap"><div class="step-num-ring"></div><div class="step-num">2</div></div><h3>You Film</h3><p>Record raw footage using our simple guides. Just your phone — we handle the rest.</p><div class="step-detail">→ 15 min/week</div></div>
+      <div class="step-connector reveal reveal-delay-4"><div class="connector-line"><div class="connector-dot" style="animation-delay:2s"></div></div></div>
+      <div class="step-block reveal reveal-delay-5"><div class="step-num-wrap"><div class="step-num-ring"></div><div class="step-num">3</div></div><h3>We Create</h3><p>Our team edits, writes captions, adds effects, and prepares everything for posting.</p><div class="step-detail">→ Done in 48hrs</div></div>
+      <div class="step-connector reveal reveal-delay-5"><div class="connector-line"><div class="connector-dot" style="animation-delay:4s"></div></div></div>
+      <div class="step-block reveal reveal-delay-6"><div class="step-num-wrap"><div class="step-num-ring"></div><div class="step-num">4</div></div><h3>We Post & Grow</h3><p>Content goes live. We manage, optimize, and scale your presence. You just coach.</p><div class="step-detail">→ Full autopilot</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-inner">
+    <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto">
+      <div class="pre-label" style="justify-content:center"><span class="dot"></span>Our Work</div>
+      <h2 class="section-h2">Content That<br><span class="g-text">Speaks for Itself.</span></h2>
+      <p class="section-sub" style="margin:0 auto">Real edits. Real clients. Real results. Hit play.</p>
+    </div>
+    <div class="portfolio-grid reveal reveal-delay-2">
+      <div class="portfolio-video-item">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/If8zofVc7lI" title="Client Reel 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <div class="video-tag">🔥 Client Reel</div>
+          <div class="video-label">Short-Form Edit #1</div>
+        </div>
+      </div>
+      <div class="portfolio-video-item">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/jNJ0yKaYES4" title="Client Reel 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <div class="video-tag">🎬 Client Reel</div>
+          <div class="video-label">Short-Form Edit #2</div>
+        </div>
+      </div>
+      <div class="portfolio-video-item">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/r9VKKG13KRg" title="Client Reel 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <div class="video-tag">⚡ Client Reel</div>
+          <div class="video-label">Short-Form Edit #3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="pre-label" style="justify-content:center"><span class="dot"></span>Questions</div>
+      <h2 class="section-h2" style="text-align:center">Got Questions?<br><span class="g-text">We Got Answers.</span></h2>
+    </div>
+    <div class="faq-list reveal reveal-delay-2">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">What do I need to do on my end?<span class="faq-arrow">+</span></button><div class="faq-a">Just film raw footage on your phone using our simple filming guides — takes about 15 minutes a week. We handle absolutely everything else: editing, captions, posting, engagement, strategy.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How fast will I see results?<span class="faq-arrow">+</span></button><div class="faq-a">Most clients see a noticeable jump in views and engagement within the first 2–4 weeks. One client went from 831 average views to 18.7K in under a month.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Do you only work with fitness coaches?<span class="faq-arrow">+</span></button><div class="faq-a">Yes. We specialize in fitness coaches because we understand the niche, the audience, and what content converts. Specialization = better results.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How many posts do you create per month?<span class="faq-arrow">+</span></button><div class="faq-a">Most clients get between 12–20 pieces of content per month including reels, stories, and carousels. We'll discuss the perfect volume on our strategy call.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Is there a contract?<span class="faq-arrow">+</span></button><div class="faq-a">No long-term contracts. Month-to-month. Cancel anytime. We're confident you'll want to stay once results start rolling in.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">What platforms do you post on?<span class="faq-arrow">+</span></button><div class="faq-a">Primarily Instagram (Reels, Stories, Feed). We can discuss expanding to TikTok or YouTube Shorts depending on your goals.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-final">
+  <div class="cta-bg"></div>
+  <div class="cta-rings"><div class="cta-ring"></div><div class="cta-ring"></div><div class="cta-ring"></div></div>
+  <div class="cta-inner-content reveal">
+    <div class="pre-label" style="justify-content:center"><span class="dot"></span>Let's Build Your Brand</div>
+    <h2 class="cta-h2">Stop Being the<br><span class="g-text">Best Kept Secret.</span></h2>
+    <p class="cta-sub">Your next client is scrolling right now.<br>Make sure they stop on your content.</p>
+    <a href="https://calendly.com/houssemeddinezaouak/30min" target="_blank" class="cta-btn-big">Book Your Free Strategy Call →</a>
+    <div class="cta-reassurance">
+      <div class="cta-reassure-item"><span class="r-check">✓</span> No contracts</div>
+      <div class="cta-reassure-item"><span class="r-check">✓</span> Results in 30 days</div>
+      <div class="cta-reassure-item"><span class="r-check">✓</span> Full management</div>
+      <div class="cta-reassure-item"><span class="r-check">✓</span> Cancel anytime</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-icon">
+      <svg width="14" height="14" viewBox="0 0 32 32" fill="none">
+        <path d="M8 6L8 18C8 24.627 11.373 28 16 28C20.627 28 24 24.627 24 18L24 6L20 6L20 18C20 22.418 18.209 25 16 25C13.791 25 12 22.418 12 18L12 6Z" fill="white" opacity="0.9"/>
+        <rect x="8" y="3" width="4" height="5" rx="1.5" fill="#38BDF8"/>
+        <rect x="20" y="3" width="4" height="5" rx="1.5" fill="#818CF8"/>
+      </svg>
+    </div>
+    BuzzMagnet
+  </div>
+  <p>Short-Form Content Agency for Fitness Coaches · Your brand, amplified.</p>
+  <p style="margin-top:8px">© 2025 Buzz Magnet. All rights reserved.</p>
+</footer>
+
+<!-- FLOATING CTA -->
+<div id="floating-cta">
+  <a href="https://calendly.com/houssemeddinezaouak/30min" target="_blank" class="floating-btn">
+    <span class="floating-pulse"></span>
+    Book a Call
+  </a>
+</div>
+
+<script>
+const revealEls=document.querySelectorAll('.reveal');
+const revealObserver=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:0.12});
+revealEls.forEach(el=>revealObserver.observe(el));
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>80);
+  document.getElementById('floating-cta').classList.toggle('visible',window.scrollY>80);
+});
+
+let statsCounted=false;
+const statsObserver=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting&&!statsCounted){statsCounted=true;
+  setTimeout(()=>countUp(document.getElementById('stat1'),0,22,1200,v=>v+'x'),0);
+  setTimeout(()=>countUp(document.getElementById('stat2'),0,30,1000,v=>'<'+v),150);
+  setTimeout(()=>countUp(document.getElementById('stat3'),0,100,1400,v=>v+'%'),300);
+  setTimeout(()=>countUp(document.getElementById('stat4'),0,10,1200,v=>v+'+'),450);
+}})},{threshold:0.4});
+const ss=document.querySelector('.stats-strip');if(ss)statsObserver.observe(ss);
+
+function countUp(el,from,to,dur,fmt){
+  const s=performance.now();
+  (function f(n){const p=Math.min((n-s)/dur,1);const e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)})(s);
+}
+
+function toggleFAQ(btn){const i=btn.parentElement;const o=i.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')}
+</script>
+</body>
+</html>
